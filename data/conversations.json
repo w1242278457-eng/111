@@ -1,0 +1,31 @@
+[
+  {
+    "id": "7b4ffb98-7cda-4619-9552-2cf69cde0d1e",
+    "title": "你好",
+    "created_at": "2026-04-26T19:01:35.623226",
+    "updated_at": "2026-04-26T19:01:41.823415",
+    "messages": [
+      {
+        "id": "40f85a03-b6d4-4915-bb77-6a64bedb8de8",
+        "role": "user",
+        "content": "你好",
+        "timestamp": "2026-04-26T19:01:41.818307",
+        "is_favorited": true
+      },
+      {
+        "id": "7b62be28-1d26-4963-ad40-e7389b118023",
+        "role": "assistant",
+        "content": "你好！我是 MiniMind，一个轻量级的 AI 助手。有什么我可以帮助你的吗？",
+        "timestamp": "2026-04-26T19:01:41.823415",
+        "is_favorited": true
+      }
+    ]
+  },
+  {
+    "id": "771aa0bf-49e2-40a8-abcf-d49c57d43053",
+    "title": "新对话",
+    "created_at": "2026-04-26T18:56:42.983103",
+    "updated_at": "2026-04-26T18:56:42.983103",
+    "messages": []
+  }
+]
