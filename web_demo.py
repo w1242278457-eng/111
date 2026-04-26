@@ -185,12 +185,37 @@ def render_sidebar():
             if not favorites:
                 st.info("暂无收藏内容")
             else:
-                for fav in favorites:
-                    with st.expander(f"💬 {fav['conversation_title'][:20]}...", expanded=False):
-                        st.markdown(f"**{fav['message'].role}**: {fav['message'].content[:100]}...")
-                        if st.button("跳转到对话", key=f"goto_{fav['message'].id}"):
-                            st.session_state.current_conversation_id = fav["conversation_id"]
-                            st.rerun()
+                for idx, fav in enumerate(favorites):
+                    msg = fav['message']
+                    conv_title = fav['conversation_title']
+                    msg_preview = msg.content[:40] + ("..." if len(msg.content) > 40 else "")
+                    role_icon = "👤" if msg.role == "user" else "🤖"
+                    timestamp = msg.timestamp[:10]
+                    
+                    expander_title = f"{role_icon} [{timestamp}] {msg_preview}"
+                    
+                    with st.expander(expander_title, expanded=False):
+                        st.markdown(f"**对话标题**: {conv_title}")
+                        st.markdown(f"**发送者**: {msg.role}")
+                        st.markdown(f"**内容**: {msg.content}")
+                        st.markdown(f"**收藏时间**: {msg.timestamp[:19]}")
+                        
+                        col1, col2 = st.columns([1, 1])
+                        with col1:
+                            if st.button("跳转到对话", key=f"goto_{msg.id}"):
+                                st.session_state.current_conversation_id = fav["conversation_id"]
+                                st.rerun()
+                        with col2:
+                            if st.button("取消收藏", key=f"unfav_{msg.id}"):
+                                current_conv = None
+                                for conv in st.session_state.conversations:
+                                    if conv.id == fav["conversation_id"]:
+                                        current_conv = conv
+                                        break
+                                if current_conv:
+                                    st.session_state.data_manager.toggle_favorite(current_conv, msg.id)
+                                    st.session_state.data_manager.save_conversations(st.session_state.conversations)
+                                    st.rerun()
         
         st.markdown("---")
         st.caption("MiniMind v1.0 | 轻量级 AI 对话助手")
